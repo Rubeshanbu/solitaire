@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Triple'J'- Solitaire</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+<header>
+    <h1>
+        Triple'J'- Solitaire
+        <span id="mode-badge">Balance Mode</span>
+    </h1>
+    <div class="stats" aria-live="polite">
+        <span>Moves: <strong id="move-count">0</strong></span>
+        <span>Score: <strong id="score">0</strong></span>
+        <span>Time: <strong id="timer">00:00</strong></span>
+    </div>
+</header>
+
+<div class="controls">
+    <label for="mode-select">Mode:</label>
+    <select id="mode-select" aria-label="Select game mode">
+        <option value="balance">Jill (Alternate Colors)</option>
+        <option value="harmony">Jung (Same Color)</option>
+        <option value="chaos">Juck (Any Color)</option>
+    </select>
+    <button id="new-game-btn" aria-label="Start a new game">New Game</button>
+    <button id="undo-btn" aria-label="Undo last move">Undo</button>
+    <button id="hint-btn" aria-label="Show a hint">Hint</button>
+</div>
+
+<div id="game-area">
+    <div id="top-area">
+        <div id="stock-waste">
+            <div class="pile"
+                 id="stock-pile"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Stock pile, click to draw a card">
+            </div>
+            <div class="pile"
+                 id="waste-pile"
+                 aria-label="Waste pile">
+            </div>
+        </div>
+
+        <div id="foundations">
+            <div class="pile" id="foundation-0" data-droptarget="foundation" data-idx="0" aria-label="Foundation pile 1, Spades"></div>
+            <div class="pile" id="foundation-1" data-droptarget="foundation" data-idx="1" aria-label="Foundation pile 2, Hearts"></div>
+            <div class="pile" id="foundation-2" data-droptarget="foundation" data-idx="2" aria-label="Foundation pile 3, Diamonds"></div>
+            <div class="pile" id="foundation-3" data-droptarget="foundation" data-idx="3" aria-label="Foundation pile 4, Clubs"></div>
+        </div>
+    </div>
+
+    <div id="tableau">
+        <div class="pile tableau-col" id="tableau-0" data-droptarget="tableau" data-idx="0" aria-label="Tableau column 1"></div>
+        <div class="pile tableau-col" id="tableau-1" data-droptarget="tableau" data-idx="1" aria-label="Tableau column 2"></div>
+        <div class="pile tableau-col" id="tableau-2" data-droptarget="tableau" data-idx="2" aria-label="Tableau column 3"></div>
+        <div class="pile tableau-col" id="tableau-3" data-droptarget="tableau" data-idx="3" aria-label="Tableau column 4"></div>
+        <div class="pile tableau-col" id="tableau-4" data-droptarget="tableau" data-idx="4" aria-label="Tableau column 5"></div>
+        <div class="pile tableau-col" id="tableau-5" data-droptarget="tableau" data-idx="5" aria-label="Tableau column 6"></div>
+        <div class="pile tableau-col" id="tableau-6" data-droptarget="tableau" data-idx="6" aria-label="Tableau column 7"></div>
+    </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="victory-modal" role="dialog" aria-modal="true" aria-labelledby="victory-heading">
+    <div class="modal-content">
+        <h2 id="victory-heading">You Won!</h2>
+        <p class="modal-mode-tag" id="victory-mode"></p>
+
+        <div class="victory-stats">
+            <div class="stat-block">
+                <div class="label">Time</div>
+                <div class="value" id="victory-time">00:00</div>
+            </div>
+            <div class="stat-block">
+                <div class="label">Moves</div>
+                <div class="value" id="victory-moves">0</div>
+            </div>
+            <div class="stat-block">
+                <div class="label">Score</div>
+                <div class="value" id="victory-score">0</div>
+            </div>
+            <div class="stat-block">
+                <div class="label">Hints Used</div>
+                <div class="value" id="victory-hints">0</div>
+            </div>
+        </div>
+
+        <p class="roast-message" id="victory-roast"></p>
+
+        <button id="modal-new-game-btn">Play Again</button>
+    </div>
+</div>
+
+<script src="scripts/cards.js"></script>
+<script src="scripts/deck.js"></script>
+<script src="scripts/undo.js"></script>
+<script src="scripts/hint.js"></script>
+<script src="scripts/game.js"></script>
+<script src="scripts/dragdrop.js"></script>
+<script src="scripts/ui.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        initUI();
+        startNewGame();
+    });
+</script>
+
+</body>
+</html>
